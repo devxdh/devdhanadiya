@@ -74,7 +74,7 @@ export const portfolioData: PortfolioData = {
       },
       {
         label: "Email",
-        url: "mailto:devdhanadiya07@gmail.com",
+        url: "mailto:devdhanadiyawork@gmail.com",
         icon: "email",
       },
     ],

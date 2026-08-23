@@ -6,7 +6,7 @@
   :root {
     color-scheme: dark;
   }
-  
+
   html {
     scroll-behavior: smooth;
   }
@@ -24,13 +24,16 @@
     width: 6px;
     height: 6px;
   }
+
   ::-webkit-scrollbar-track {
     background: #030712;
   }
+
   ::-webkit-scrollbar-thumb {
     background: #1e293b;
     border-radius: 2px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: #334155;
   }
