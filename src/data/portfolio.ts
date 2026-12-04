@@ -186,6 +186,17 @@ export const portfolioData: PortfolioData = {
       articleUrl:
         "https://medium.com/@devdhanadiya07/why-ai-coding-agents-break-git-and-how-edio-fixes-it-in-under-5-milliseconds-ebcfd705e57d",
     },
+    {
+      id: "ghsp",
+      slug: "devxdh/ghsp",
+      title: "ghsp (GitHub Security Peek)",
+      architecture:
+        "Offline CLI archiver for GitHub PRs, issues, force-push diffs, and collapsed bot threads using existing gh auth. Flags off-screen padded lines, hidden zero-width/bidi Unicode, and buried bot warnings.",
+      techStack: ["Go", "Cobra CLI", "GitHub API", "Local Storage"],
+      repoUrl: "https://github.com/devxdh/ghsp",
+      articleUrl:
+        "https://medium.com/@devdhanadiya07/how-to-save-and-archive-github-prs-and-issues-offline-before-they-disappear-30e33508bd5e",
+    },
   ],
   openSource: [
     {
