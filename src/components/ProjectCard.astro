@@ -1,135 +1,83 @@
 ---
-import type { Project } from '../data/portfolio';
+import type { Project } from "../data/portfolio";
 
 interface Props {
   project: Project;
-  index: number;
 }
 
-const { project, index } = Astro.props;
+const { project } = Astro.props;
 ---
 
-<article class="border border-slate-800 bg-slate-900/50 rounded-lg overflow-hidden hover:border-slate-700/80 transition-all duration-200 flex flex-col justify-between group">
-  <!-- Card Header Bar -->
-  <div class="p-6 sm:p-7 space-y-6">
-    <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800/80 pb-4">
-      <div>
-        <div class="font-mono text-xs text-cyan-400 font-semibold uppercase tracking-wider mb-1 flex items-center gap-2">
-          <span class="text-slate-600">SYS_PRJ //</span>
-          <span>{project.category}</span>
-        </div>
-        <h3 class="text-xl sm:text-2xl font-bold text-slate-50 font-sans tracking-tight group-hover:text-emerald-300 transition-colors">
-          {project.title}
-        </h3>
-      </div>
-      <span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-950 border border-slate-800 text-slate-400">
-        REF_0{index + 1}
-      </span>
-    </div>
+<article
+  class="flex flex-col gap-3.5 p-5 sm:p-6 rounded-xl bg-[#111827] hover:bg-[#131B2E] border border-[#1E293B] hover:border-[#38BDF8]/40 transition-all duration-150 hover:-translate-y-0.5 shadow-sm hover:shadow-xl"
+>
+  <div class="flex items-center justify-between gap-3 flex-wrap">
+    <span
+      class="font-mono text-xs text-[#94A3B8] bg-[#1E293B] border border-white/[0.08] rounded px-2.5 py-0.5"
+    >
+      {project.slug}
+    </span>
 
-    <!-- Summary -->
-    <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
-      {project.summary}
-    </p>
-
-    <!-- Terminal / Spec-Style Architecture Block -->
-    {project.terminalSpec && (
-      <div class="bg-[#030712] border border-slate-800/90 rounded-md p-4 font-mono text-xs text-slate-300 space-y-3">
-        <!-- Terminal Header -->
-        <div class="flex items-center justify-between pb-2 border-b border-slate-800 text-[11px] text-slate-500">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span class="text-slate-400">{project.terminalSpec.command}</span>
-          </div>
-          <span class="text-slate-600">EXEC_SPEC</span>
-        </div>
-
-        <!-- Simulated Logs -->
-        <div class="space-y-1 text-[11px] leading-relaxed text-slate-400 pl-1">
-          {project.terminalSpec.outputLines.map((line) => (
-            <div class="flex items-start gap-2">
-              <span class="text-slate-600 select-none">&gt;</span>
-              <span class={line.includes('[INFO]') ? 'text-slate-400' : line.includes('[DAG]') || line.includes('[PARSER]') ? 'text-cyan-400' : line.includes('[VAULT]') || line.includes('[BENCH]') || line.includes('[ZLIB]') ? 'text-emerald-400' : 'text-slate-300'}>
-                {line}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <!-- Metrics Grid -->
-        {project.terminalSpec.metrics && (
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 mt-2">
-            {project.terminalSpec.metrics.map((metric) => (
-              <div class="bg-slate-900/90 border border-slate-800/80 px-2.5 py-1.5 rounded text-[10px]">
-                <div class="text-slate-500 font-semibold">{metric.label}</div>
-                <div class="text-emerald-400 font-bold tracking-wide mt-0.5">{metric.value}</div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    )}
-
-    <!-- Architecture Highlights List -->
-    <div class="space-y-3 pt-2">
-      <h4 class="font-mono text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-2">
-        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-        </svg>
-        Architecture Breakdown
-      </h4>
-      <ul class="space-y-2.5">
-        {project.architectureHighlights.map((highlight) => (
-          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-            <span class="font-mono text-emerald-400 font-bold select-none mt-0.5">↳</span>
-            <span class="leading-relaxed">{highlight}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </div>
-
-  <!-- Card Footer: Tech Stack & Action Links -->
-  <div class="p-6 sm:p-7 bg-slate-950/60 border-t border-slate-800 space-y-4">
-    <!-- Tech Stack Badges -->
-    <div class="flex flex-wrap gap-1.5">
-      {project.techStack.map((tech) => (
-        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
-          {tech}
-        </span>
-      ))}
-    </div>
-
-    <!-- External Links -->
-    <div class="flex flex-wrap items-center gap-3 pt-2">
-      {project.links.map((link) => (
-        <a
-          href={link.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded font-mono text-xs font-medium border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-emerald-300 transition-colors group/link"
+    <div class="flex items-center gap-4">
+      {
+        project.articleUrl && (
+          <a
+            href={project.articleUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-xs text-[#94A3B8] hover:text-[#38BDF8] hover:underline underline-offset-4 transition-colors"
+          >
+            Article
+          </a>
+        )
+      }
+      <a
+        href={project.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 font-mono text-xs text-[#38BDF8] hover:text-[#7DD3FC] hover:underline underline-offset-4 transition-colors"
+      >
+        <span>Repo</span>
+        <svg
+          class="w-3.5 h-3.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
         >
-          {link.type === 'github' && (
-            <svg class="w-3.5 h-3.5 text-slate-400 group-hover/link:text-emerald-300 transition-colors" fill="currentColor" viewBox="0 0 24 24">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-            </svg>
-          )}
-          {link.type === 'blog' && (
-            <svg class="w-3.5 h-3.5 text-emerald-400 group-hover/link:text-emerald-300 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-            </svg>
-          )}
-          {link.type === 'npm' && (
-            <svg class="w-3.5 h-3.5 text-cyan-400 group-hover/link:text-cyan-300 transition-colors" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M0 0v24h24V0H0zm19.2 19.2H4.8V4.8h14.4v14.4zM7.2 7.2v9.6h4.8V9.6h2.4v7.2h2.4V7.2H7.2z"/>
-            </svg>
-          )}
-          <span>{link.label}</span>
-          <svg class="w-3 h-3 text-slate-500 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-        </a>
-      ))}
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M7 17L17 7M17 7H8M17 7v9"
+          ></path>
+        </svg>
+      </a>
     </div>
   </div>
+
+  <h3 class="text-lg font-semibold leading-snug text-[#F8FAFC]">
+    <a
+      href={project.repoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hover:text-[#38BDF8] transition-colors"
+    >
+      {project.title}
+    </a>
+  </h3>
+
+  <p class="text-sm leading-relaxed text-[#94A3B8] flex-grow">
+    {project.architecture}
+  </p>
+
+  <ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Technology stack">
+    {
+      project.techStack.map((tech) => (
+        <li class="font-mono text-[11px] text-[#94A3B8] bg-[#1E293B] border border-white/[0.08] rounded px-2 py-0.5">
+          {tech}
+        </li>
+      ))
+    }
+  </ul>
 </article>

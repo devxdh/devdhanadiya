@@ -4,24 +4,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#030712', // Slate-950
+        background: '#0B0F17',
         surface: {
-          DEFAULT: '#0f172a', // Slate-900
-          subtle: '#161e2e',
-          hover: '#1e293b',
+          DEFAULT: '#111827',
+          elevated: '#131B2E',
+          hover: '#1E293B',
         },
         border: {
-          DEFAULT: '#1e293b', // Slate-800
-          subtle: '#334155', // Slate-700
+          DEFAULT: '#1E293B',
+          subtle: '#334155',
         },
         accent: {
-          emerald: '#34d399', // Emerald-400
-          cyan: '#22d3ee', // Cyan-400
+          sky: '#38BDF8',
+          cyan: '#06B6D4',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'Geist', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['"JetBrains Mono"', '"Fira Code"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
     },
   },

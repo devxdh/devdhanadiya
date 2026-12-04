@@ -9,51 +9,47 @@ const { profile } = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
-<footer
-  class="mt-20 pt-10 border-t border-slate-800/80 font-mono text-xs text-slate-400 space-y-6"
->
-  <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-    <div class="space-y-1 text-center sm:text-left">
-      <div
-        class="flex items-center justify-center sm:justify-start gap-2 text-slate-300 font-semibold"
-      >
-        <span>{profile.name}</span>
-        <span class="text-slate-600">•</span>
-        <span class="text-emerald-400">{profile.role}</span>
-      </div>
-      <p class="text-slate-500 text-[11px]">
-        High-performance static bundle compiled for Cloudflare Pages edge
-        deployment.
-      </p>
-    </div>
+<footer class="pt-10 border-t border-[#1E293B] space-y-4">
+  <div
+    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+  >
+    <p class="text-sm font-medium text-[#F8FAFC]">
+      {profile.name} <span class="text-[#64748B]">•</span> Systems Engineer &amp;
+      Technical Writer
+    </p>
 
-    <div class="flex items-center gap-4 text-slate-400">
+    <nav
+      aria-label="Footer links"
+      class="flex items-center flex-wrap gap-2.5 text-xs sm:text-sm text-[#94A3B8]"
+    >
       {
-        profile.links.map((link) => (
-          <a
-            href={link.url}
-            target={link.url.startsWith("http") ? "_blank" : "_self"}
-            rel={link.url.startsWith("http") ? "noopener noreferrer" : ""}
-            class="hover:text-emerald-400 transition-colors text-[11px]"
-          >
-            [{link.label}]
-          </a>
-        ))
+        profile.links.map((link, index) => {
+          const isExternal = link.url.startsWith("http");
+          return (
+            <>
+              {index > 0 && (
+                <span class="text-[#64748B]" aria-hidden="true">
+                  ·
+                </span>
+              )}
+              <a
+                href={link.url}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                class="hover:text-[#38BDF8] transition-colors"
+              >
+                {link.label}
+              </a>
+            </>
+          );
+        })
       }
-    </div>
+    </nav>
   </div>
 
   <div
-    class="pt-6 border-t border-slate-900 flex flex-wrap items-center justify-between text-[11px] text-slate-600 gap-2"
+    class="pt-4 border-t border-[#1E293B]/70 flex items-center justify-end font-mono text-xs text-[#64748B]"
   >
-    <div>
-      © {currentYear}
-      {profile.name}. All systems operational. Zero client-side JS runtime
-      overhead.
-    </div>
-    <div class="flex items-center gap-2">
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-      <span>STATUS: 200 OK</span>
-    </div>
+    <p>&copy; {currentYear} {profile.name}. All rights reserved.</p>
   </div>
 </footer>

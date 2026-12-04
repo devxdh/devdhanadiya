@@ -1,57 +1,51 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
-import TechMatrix from "../components/TechMatrix.astro";
+import Writing from "../components/Writing.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import OpenSource from "../components/OpenSource.astro";
+import TechMatrix from "../components/TechMatrix.astro";
 import Footer from "../components/Footer.astro";
 
 import { portfolioData } from "../data/portfolio";
 ---
 
 <Layout
-  title={`${portfolioData.profile.name} — ${portfolioData.profile.role}`}
-  description={portfolioData.profile.subtitle}
+  title={`${portfolioData.profile.name} — Systems Engineer & Technical Writer`}
+  description={portfolioData.profile.pitch}
 >
-  <!-- Hero Section -->
   <Hero profile={portfolioData.profile} />
 
-  <!-- Core Tech Matrix Section -->
-  <TechMatrix techMatrix={portfolioData.techMatrix} />
+  <Writing articles={portfolioData.articles} />
 
-  <!-- Featured Projects Section -->
-  <section id="projects" class="space-y-6">
-    <div
-      class="flex items-center justify-between border-b border-slate-800 pb-3"
-    >
-      <div class="flex items-center gap-3">
-        <span
-          class="font-mono text-xs text-emerald-400 font-bold tracking-wider uppercase"
-          >[ 02 ]</span
-        >
-        <h2
-          class="text-xl sm:text-2xl font-bold text-slate-100 font-sans tracking-tight"
-        >
-          Featured Engineering Projects
-        </h2>
-      </div>
-      <span class="font-mono text-xs text-slate-500 hidden sm:inline"
-        >SYSTEMS_&_ENG</span
+  <section id="projects" aria-labelledby="projects-heading" class="space-y-6">
+    <div class="space-y-1.5">
+      <span class="font-mono text-xs tracking-widest text-[#38BDF8] uppercase">
+        02 / Systems
+      </span>
+      <h2
+        id="projects-heading"
+        class="text-2xl font-semibold tracking-tight text-[#F8FAFC]"
       >
+        Core Engineering Projects
+      </h2>
+      <p class="text-sm sm:text-base text-[#94A3B8] max-w-2xl">
+        Systems software, protocol implementations, and developer tooling.
+      </p>
     </div>
 
-    <div class="space-y-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {
-        portfolioData.projects.map((project, index) => (
-          <ProjectCard project={project} index={index} />
+        portfolioData.projects.map((project) => (
+          <ProjectCard project={project} />
         ))
       }
     </div>
   </section>
 
-  <!-- Open Source Contributions Section -->
   <OpenSource openSource={portfolioData.openSource} />
 
-  <!-- Footer -->
+  <TechMatrix techMatrix={portfolioData.techMatrix} />
+
   <Footer profile={portfolioData.profile} />
 </Layout>

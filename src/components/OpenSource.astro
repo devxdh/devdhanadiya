@@ -1,5 +1,5 @@
 ---
-import type { OpenSourceContribution } from '../data/portfolio';
+import type { OpenSourceContribution } from "../data/portfolio";
 
 interface Props {
   openSource: OpenSourceContribution[];
@@ -8,79 +8,60 @@ interface Props {
 const { openSource } = Astro.props;
 ---
 
-<section id="open-source" class="space-y-6">
-  <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-    <div class="flex items-center gap-3">
-      <span class="font-mono text-xs text-emerald-400 font-bold tracking-wider uppercase">[ 03 ]</span>
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-100 font-sans tracking-tight">
-        Open Source & Community
-      </h2>
-    </div>
-    <span class="font-mono text-xs text-slate-500 hidden sm:inline">COMMUNITY_SPECS</span>
+<section id="oss" aria-labelledby="oss-heading" class="space-y-6">
+  <div class="space-y-1.5">
+    <span class="font-mono text-xs tracking-widest text-[#38BDF8] uppercase">
+      03 / Open Source
+    </span>
+    <h2
+      id="oss-heading"
+      class="text-2xl font-semibold tracking-tight text-[#F8FAFC]"
+    >
+      Open Source &amp; Specifications
+    </h2>
   </div>
 
-  <div class="grid grid-cols-1 gap-6">
-    {openSource.map((item) => (
-      <div class="border border-slate-800 bg-slate-900/40 rounded-lg p-6 sm:p-7 hover:border-slate-700/80 transition-colors space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-md bg-slate-950 border border-slate-800 flex items-center justify-center font-mono text-emerald-400 font-bold text-lg shadow-inner">
-              &gt;_
-            </div>
-            <div>
-              <div class="font-mono text-xs text-slate-400">ORGANIZATION</div>
-              <h3 class="text-xl font-bold text-slate-100 font-sans flex items-center gap-2">
-                {item.organization}
-                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  VERIFIED
-                </span>
+  <div class="space-y-4">
+    {
+      openSource.map((item) => (
+        <article class="flex flex-col gap-3.5 p-5 sm:p-6 rounded-xl bg-[#111827] hover:bg-[#131B2E] border border-[#1E293B] hover:border-[#38BDF8]/40 transition-all duration-150">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-1">
+              <h3 class="text-lg font-semibold text-[#F8FAFC]">
+                {item.entity}
               </h3>
+              <p class="font-mono text-xs text-[#38BDF8]">{item.status}</p>
             </div>
-          </div>
 
-          <!-- Badges -->
-          <div class="flex flex-wrap gap-2">
-            {item.badges.map((badge) => (
-              <span class="font-mono text-xs px-3 py-1 rounded bg-slate-950 border border-emerald-500/30 text-emerald-300 flex items-center gap-1.5 shadow-sm">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                {badge}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
-          {item.roleDescription}
-        </p>
-
-        <!-- Metric Specs & Org Link -->
-        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
-          {item.metrics && (
-            <div class="flex flex-wrap gap-4 text-slate-400">
-              {item.metrics.map((m) => (
-                <div class="flex items-center gap-2">
-                  <span class="text-slate-600">{m.label}:</span>
-                  <span class="text-slate-200 font-semibold">{m.value}</span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {item.links && item.links.map((link) => (
             <a
-              href={link.url}
+              href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 transition-colors font-medium ml-auto"
+              class="inline-flex items-center gap-1 font-mono text-xs text-[#38BDF8] hover:text-[#7DD3FC] hover:underline underline-offset-4"
             >
-              <span>{link.label}</span>
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              <span>github.com/asyncapi</span>
+              <svg
+                class="w-3.5 h-3.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M7 17L17 7M17 7H8M17 7v9"
+                />
               </svg>
             </a>
-          ))}
-        </div>
-      </div>
-    ))}
+          </div>
+
+          <p class="text-sm sm:text-base leading-relaxed text-[#94A3B8]">
+            {item.scope}
+          </p>
+        </article>
+      ))
+    }
   </div>
 </section>

@@ -7,49 +7,54 @@ interface Props {
 }
 
 const {
-  title = "Dev Dhanadiya — Systems & Backend Engineer",
-  description = "Portfolio of Dev Dhanadiya. Systems & Backend Engineer building low-level networking primitives, compliant distributed data engines, and systems tooling in Go, TypeScript, and C.",
+  title = "Dev Dhanadiya — Systems Engineer & Technical Writer",
+  description = "Systems & Backend Engineer and Technical Writer building network primitives, database governance engines, and developer tooling across Go, TypeScript, Rust, and PostgreSQL. AsyncAPI contributor under the Linux Foundation and build-your-own-x author.",
 } = Astro.props;
 
 const canonicalURL = new URL(
   Astro.url.pathname,
   Astro.site || "https://devdhanadiya.pages.dev",
 );
-const ogImageURL = new URL("/og-image.png", canonicalURL);
+
+const faviconSvg =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230B0F17' stroke='%231E293B' stroke-width='2'/%3E%3Cpath d='M18 22l12 10-12 10' fill='none' stroke='%2338BDF8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='33' y1='42' x2='46' y2='42' stroke='%2338BDF8' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E";
 ---
 
 <!doctype html>
 <html
   lang="en"
-  class="bg-[#030712] text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-300"
+  class="bg-[#0B0F17] text-[#F8FAFC] antialiased selection:bg-[#38BDF8]/20 selection:text-[#38BDF8]"
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={faviconSvg} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0B0F17" />
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
+    <meta name="author" content="Dev Dhanadiya" />
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="Dev Dhanadiya" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImageURL} />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={ogImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@devxdh" />
+    <meta name="twitter:creator" content="@devxdh" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
 
-    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <!-- Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -57,60 +62,67 @@ const ogImageURL = new URL("/og-image.png", canonicalURL);
       rel="stylesheet"
     />
   </head>
-  <body
-    class="min-h-screen bg-[#030712] text-slate-100 font-sans border-t-2 border-emerald-500/80"
-  >
-    <!-- Subtle top bar technical telemetry / header navigation -->
+  <body class="min-h-screen bg-[#0B0F17] text-[#F8FAFC] font-sans">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#38BDF8] focus:text-[#0B0F17] focus:font-semibold focus:text-sm"
+    >
+      Skip to main content
+    </a>
+
+    <!-- Sticky Header Navigation -->
     <header
-      class="sticky top-0 z-50 backdrop-blur-md bg-[#030712]/90 border-b border-slate-800/80"
+      class="sticky top-0 z-50 backdrop-blur-md bg-[#0B0F17]/85 border-b border-[#1E293B]"
     >
       <div
-        class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between font-mono text-xs text-slate-400"
+        class="max-w-5xl mx-auto px-4 sm:px-6 min-h-16 py-3 sm:py-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4"
       >
         <a
           href="/"
-          class="flex items-center gap-2 hover:text-slate-200 transition-colors"
+          class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-3 group"
         >
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
-          ></span>
-          <span class="font-bold text-slate-200 tracking-tight"
-            >dev_dhanadiya</span
+          <span
+            class="text-sm font-semibold text-[#F8FAFC] tracking-tight group-hover:text-[#38BDF8] transition-colors"
           >
-          <span class="text-slate-600 hidden sm:inline">::</span>
-          <span class="text-slate-400 hidden sm:inline">sys.backend_v1.0</span>
+            Dev Dhanadiya
+          </span>
+          <span class="font-mono text-xs text-[#94A3B8]">
+            systems · backend · technical writer
+          </span>
         </a>
 
         <nav
-          class="flex items-center gap-4 sm:gap-6 text-slate-400 font-mono text-xs"
+          aria-label="Primary navigation"
+          class="flex items-center flex-wrap gap-5 text-sm font-medium text-[#94A3B8]"
         >
-          <a href="#stack" class="hover:text-emerald-400 transition-colors"
-            >/stack</a
-          >
-          <a href="#projects" class="hover:text-emerald-400 transition-colors"
-            >/projects</a
-          >
-          <a
-            href="#open-source"
-            class="hover:text-emerald-400 transition-colors">/oss</a
-          >
+          <a href="#writing" class="hover:text-[#F8FAFC] transition-colors">
+            Writing
+          </a>
+          <a href="#projects" class="hover:text-[#F8FAFC] transition-colors">
+            Projects
+          </a>
+          <a href="#oss" class="hover:text-[#F8FAFC] transition-colors">
+            Open Source
+          </a>
           <a
             href="https://github.com/devxdh"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-slate-200 transition-colors flex items-center gap-1 border border-slate-800 px-2 py-0.5 rounded bg-slate-900/50"
+            class="inline-flex items-center gap-1 text-[#38BDF8] hover:text-[#7DD3FC] transition-colors"
           >
-            <span>github</span>
+            <span>GitHub</span>
             <svg
-              class="w-3 h-3 text-slate-500"
+              class="w-3.5 h-3.5"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                d="M7 17L17 7M17 7H8M17 7v9"
               ></path>
             </svg>
           </a>
@@ -118,17 +130,12 @@ const ogImageURL = new URL("/og-image.png", canonicalURL);
       </div>
     </header>
 
-    <!-- Main Content Container -->
+    <!-- Main Content -->
     <main
-      class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-16 sm:space-y-24"
+      id="main-content"
+      class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16 sm:space-y-20"
     >
       <slot />
     </main>
-
-    <!-- Global Technical Background Grid (Minimal CSS lines) -->
-    <div
-      class="fixed inset-0 pointer-events-none z-[-1] opacity-[0.03] bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:24px_24px]"
-    >
-    </div>
   </body>
 </html>
