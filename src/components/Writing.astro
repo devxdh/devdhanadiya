@@ -9,82 +9,69 @@ const { articles } = Astro.props;
 ---
 
 <section id="writing" aria-labelledby="writing-heading" class="space-y-6">
-  <div class="space-y-1.5">
-    <span class="font-mono text-xs tracking-widest text-[#38BDF8] uppercase">
-      01 / Publications
-    </span>
+  <div class="space-y-1">
     <h2
       id="writing-heading"
-      class="text-2xl font-semibold tracking-tight text-[#F8FAFC]"
+      class="text-2xl font-bold tracking-tight text-[var(--ink)]"
     >
-      Featured Technical Writing &amp; Architecture Deep Dives
+      Writing
     </h2>
-    <p class="text-sm sm:text-base text-[#94A3B8] max-w-2xl">
-      Articles on TCP networking, Git internals, and PostgreSQL compliance.
+    <p class="text-[15px] text-[var(--ink-secondary)]">
+      Technical articles, benchmarks, and engineering notes.
     </p>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+  <div class="border-t border-[var(--border)]">
     {
       articles.map((article) => (
-        <article class="flex flex-col gap-3.5 p-5 rounded-xl bg-[#111827] hover:bg-[#131B2E] border border-[#1E293B] hover:border-[#38BDF8]/40 transition-all duration-150 hover:-translate-y-0.5 shadow-sm hover:shadow-xl">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            {article.highlightBadge ? (
-              <span class="font-mono text-[10px] font-medium text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/30 rounded px-1.5 py-0.5">
-                {article.highlightBadge}
-              </span>
-            ) : (
-              <span class="font-mono text-[11px] text-[#94A3B8] bg-[#1E293B] border border-white/[0.08] rounded px-2 py-0.5">
-                {article.category}
-              </span>
-            )}
-
-            <a
-              href={article.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 font-mono text-xs text-[#38BDF8] hover:text-[#7DD3FC] hover:underline underline-offset-4"
-            >
-              <span>Read</span>
-              <svg
-                class="w-3.5 h-3.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M7 17L17 7M17 7H8M17 7v9"
-                />
-              </svg>
-            </a>
+        <article class="py-5 border-b border-[var(--border)] space-y-2">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[var(--ink-muted)]">
+            <span>{article.source}</span>
+            {article.note &&
+              (article.noteUrl ? (
+                <a
+                  href={article.noteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="note-pill font-sans"
+                >
+                  {article.note}
+                </a>
+              ) : (
+                <span class="note-pill font-sans">{article.note}</span>
+              ))}
           </div>
 
-          <h3 class="text-base sm:text-lg font-semibold leading-snug text-[#F8FAFC]">
+          <h3 class="text-lg font-semibold leading-snug tracking-tight text-[var(--ink)]">
             <a
               href={article.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-[#38BDF8] transition-colors"
+              class="hover:text-[var(--accent)] transition-colors"
             >
               {article.title}
             </a>
           </h3>
 
-          <p class="text-sm leading-relaxed text-[#94A3B8] flex-grow">
+          <p class="text-[15px] leading-[1.65] text-[var(--ink-secondary)]">
             {article.summary}
           </p>
 
-          <ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Article topics">
-            {article.tags.map((tag) => (
-              <li class="font-mono text-[11px] text-[#94A3B8] bg-[#1E293B] border border-white/[0.08] rounded px-2 py-0.5">
-                {tag}
-              </li>
-            ))}
-          </ul>
+          {article.extraLinks && article.extraLinks.length > 0 && (
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5">
+              {article.extraLinks.map((link) => (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  <span>{link.label}</span>
+                  <span aria-hidden="true" class="text-xs">↗</span>
+                </a>
+              ))}
+            </div>
+          )}
         </article>
       ))
     }

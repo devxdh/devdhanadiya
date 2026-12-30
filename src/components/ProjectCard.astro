@@ -6,78 +6,121 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const primaryLink = project.links[0]?.url;
 ---
 
-<article
-  class="flex flex-col gap-3.5 p-5 sm:p-6 rounded-xl bg-[#111827] hover:bg-[#131B2E] border border-[#1E293B] hover:border-[#38BDF8]/40 transition-all duration-150 hover:-translate-y-0.5 shadow-sm hover:shadow-xl"
->
-  <div class="flex items-center justify-between gap-3 flex-wrap">
-    <span
-      class="font-mono text-xs text-[#94A3B8] bg-[#1E293B] border border-white/[0.08] rounded px-2.5 py-0.5"
-    >
-      {project.slug}
-    </span>
+{
+  project.featured ? (
+    <article class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 transition-colors hover:border-[var(--border-strong)]">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h3 class="text-xl font-semibold tracking-tight text-[var(--ink)]">
+            <a
+              href={primaryLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--accent)] transition-colors"
+            >
+              {project.title}
+            </a>
+          </h3>
+          {project.tag && (
+            <span class="font-mono text-xs text-[var(--ink-muted)]">
+              ({project.tag})
+            </span>
+          )}
+          {typeof project.stars === "number" && (
+            <span class="star-pill" aria-label={`${project.stars} GitHub stars`}>
+              <svg
+                class="w-3.5 h-3.5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 2.5l2.92 5.91 6.53.95-4.73 4.61 1.12 6.5L12 17.4l-5.84 3.07 1.12-6.5-4.73-4.61 6.53-.95L12 2.5z" />
+              </svg>
+              <span>{project.stars} stars</span>
+            </span>
+          )}
+        </div>
 
-    <div class="flex items-center gap-4">
-      {
-        project.articleUrl && (
+        <span class="text-sm font-medium text-[var(--ink-muted)]">
+          {project.meta}
+        </span>
+      </div>
+
+      <p class="mt-3 text-[15px] sm:text-base leading-[1.65] text-[var(--ink-secondary)]">
+        {project.summary}
+      </p>
+
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+        {project.links.map((link) => (
           <a
-            href={project.articleUrl}
+            href={link.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-mono text-xs text-[#94A3B8] hover:text-[#38BDF8] hover:underline underline-offset-4 transition-colors"
+            class="project-link"
           >
-            Article
+            <span>{link.label}</span>
+            <span aria-hidden="true" class="text-xs">↗</span>
           </a>
-        )
-      }
-      <a
-        href={project.repoUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 font-mono text-xs text-[#38BDF8] hover:text-[#7DD3FC] hover:underline underline-offset-4 transition-colors"
-      >
-        <span>Repo</span>
-        <svg
-          class="w-3.5 h-3.5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M7 17L17 7M17 7H8M17 7v9"
-          ></path>
-        </svg>
-      </a>
-    </div>
-  </div>
+        ))}
+      </div>
+    </article>
+  ) : (
+    <article class="py-5 border-b border-[var(--border)]">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h3 class="text-lg font-semibold tracking-tight text-[var(--ink)]">
+            <a
+              href={primaryLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--accent)] transition-colors"
+            >
+              {project.title}
+            </a>
+          </h3>
+          {project.tag && (
+            <span class="font-mono text-xs text-[var(--ink-muted)]">
+              ({project.tag})
+            </span>
+          )}
+          {project.note &&
+            (project.noteUrl ? (
+              <a
+                href={project.noteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="note-pill"
+              >
+                {project.note}
+              </a>
+            ) : (
+              <span class="note-pill">{project.note}</span>
+            ))}
+        </div>
 
-  <h3 class="text-lg font-semibold leading-snug text-[#F8FAFC]">
-    <a
-      href={project.repoUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="hover:text-[#38BDF8] transition-colors"
-    >
-      {project.title}
-    </a>
-  </h3>
+        <span class="text-sm text-[var(--ink-muted)]">{project.meta}</span>
+      </div>
 
-  <p class="text-sm leading-relaxed text-[#94A3B8] flex-grow">
-    {project.architecture}
-  </p>
+      <p class="mt-2 text-[15px] leading-[1.65] text-[var(--ink-secondary)]">
+        {project.summary}
+      </p>
 
-  <ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Technology stack">
-    {
-      project.techStack.map((tech) => (
-        <li class="font-mono text-[11px] text-[#94A3B8] bg-[#1E293B] border border-white/[0.08] rounded px-2 py-0.5">
-          {tech}
-        </li>
-      ))
-    }
-  </ul>
-</article>
+      <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5">
+        {project.links.map((link) => (
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+          >
+            <span>{link.label}</span>
+            <span aria-hidden="true" class="text-xs">↗</span>
+          </a>
+        ))}
+      </div>
+    </article>
+  )
+}

@@ -8,35 +8,26 @@ interface Props {
 const { techMatrix } = Astro.props;
 ---
 
-<section id="skills" aria-labelledby="skills-heading" class="space-y-6">
-  <div class="space-y-1.5">
-    <span class="font-mono text-xs tracking-widest text-[#38BDF8] uppercase">
-      04 / Capabilities
-    </span>
-    <h2
-      id="skills-heading"
-      class="text-2xl font-semibold tracking-tight text-[#F8FAFC]"
-    >
-      Technical Skills Matrix
-    </h2>
-  </div>
+<section id="skills" aria-labelledby="skills-heading" class="space-y-5">
+  <h2
+    id="skills-heading"
+    class="text-2xl font-bold tracking-tight text-[var(--ink)]"
+  >
+    Skills
+  </h2>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <dl class="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
     {
       techMatrix.map((group) => (
-        <div class="flex flex-col gap-3 p-5 rounded-xl bg-[#111827] border border-[#1E293B]">
-          <h3 class="font-mono text-xs sm:text-sm font-semibold text-[#38BDF8] tracking-wide">
+        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 sm:gap-4 items-baseline">
+          <dt class="text-sm font-semibold text-[var(--ink)]">
             {group.category}
-          </h3>
-          <ul class="flex flex-wrap gap-2">
-            {group.skills.map((skill) => (
-              <li class="font-mono text-xs text-[#F8FAFC] bg-[#1E293B] border border-white/[0.08] rounded-md px-2.5 py-1">
-                {skill}
-              </li>
-            ))}
-          </ul>
+          </dt>
+          <dd class="text-[15px] text-[var(--ink-secondary)]">
+            {group.skills}
+          </dd>
         </div>
       ))
     }
-  </div>
+  </dl>
 </section>

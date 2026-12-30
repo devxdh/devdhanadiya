@@ -1,47 +1,69 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
-import Writing from "../components/Writing.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import Writing from "../components/Writing.astro";
 import OpenSource from "../components/OpenSource.astro";
 import TechMatrix from "../components/TechMatrix.astro";
 import Footer from "../components/Footer.astro";
 
-import { portfolioData } from "../data/portfolio";
+import { getPortfolioData } from "../data/portfolio";
+
+let tokrimStars = 138;
+try {
+  const res = await fetch("https://api.github.com/repos/devxdh/tokrim", {
+    headers: {
+      Accept: "application/vnd.github+json",
+      "User-Agent": "devdhanadiya-portfolio-build",
+    },
+  });
+  if (res.ok) {
+    const data = await res.json();
+    if (typeof data.stargazers_count === "number") {
+      tokrimStars = data.stargazers_count;
+    }
+  }
+} catch {}
+
+const portfolioData = getPortfolioData(tokrimStars);
+const featuredProjects = portfolioData.projects.filter((p) => p.featured);
+const moreProjects = portfolioData.projects.filter((p) => !p.featured);
 ---
 
 <Layout
-  title={`${portfolioData.profile.name} — Systems Engineer & Technical Writer`}
-  description={portfolioData.profile.pitch}
+  title={`${portfolioData.profile.name} | Backend & Systems Programmer`}
+  description="Backend and systems programmer working in Rust, Go, TypeScript, and PostgreSQL. Builder of tokrim and memflush, AsyncAPI contributor, and technical writer."
 >
   <Hero profile={portfolioData.profile} />
 
-  <Writing articles={portfolioData.articles} />
-
   <section id="projects" aria-labelledby="projects-heading" class="space-y-6">
-    <div class="space-y-1.5">
-      <span class="font-mono text-xs tracking-widest text-[#38BDF8] uppercase">
-        02 / Systems
-      </span>
+    <div class="space-y-1">
       <h2
         id="projects-heading"
-        class="text-2xl font-semibold tracking-tight text-[#F8FAFC]"
+        class="text-2xl font-bold tracking-tight text-[var(--ink)]"
       >
-        Core Engineering Projects
+        Projects
       </h2>
-      <p class="text-sm sm:text-base text-[#94A3B8] max-w-2xl">
-        Systems software, protocol implementations, and developer tooling.
+      <p class="text-[15px] text-[var(--ink-secondary)]">
+        Developer tools, backend systems, and protocol implementations.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {
-        portfolioData.projects.map((project) => (
-          <ProjectCard project={project} />
-        ))
-      }
+    <div class="space-y-4">
+      {featuredProjects.map((project) => <ProjectCard project={project} />)}
+    </div>
+
+    <div class="pt-4">
+      <h3 class="text-lg font-semibold tracking-tight text-[var(--ink)] pb-2 border-b border-[var(--border)]">
+        More projects
+      </h3>
+      <div>
+        {moreProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
     </div>
   </section>
+
+  <Writing articles={portfolioData.articles} />
 
   <OpenSource openSource={portfolioData.openSource} />
 
